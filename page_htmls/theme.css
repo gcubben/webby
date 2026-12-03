@@ -213,6 +213,10 @@ a {
   color: var(--hot-pink);
 }
 
+.mantra.is-waving .belief-link {
+  transition-duration: 0.8s;
+}
+
 .mantra-label {
   margin-right: 1.4em;
   vertical-align: baseline;
