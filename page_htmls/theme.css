@@ -499,9 +499,11 @@ a {
 }
 
 /* ---------- Case studies ---------- */
+/* Title, copy and images stacked down the center of the page */
 
 .case-study {
   padding: 0 var(--gutter) clamp(64px, 8vw, 128px);
+  text-align: center;
 }
 
 .page-heading {
@@ -516,15 +518,13 @@ a {
   letter-spacing: -0.02em;
 }
 
-/* Copy sits in the right-hand column of the two-column grid */
 .case-copy {
   margin: 0 0 clamp(40px, 5vw, 72px);
-  padding-left: calc(50% + var(--gap) / 2);
 }
 
 .case-copy p {
   max-width: 32em;
-  margin: 0 0 1em;
+  margin: 0 auto 1em;
 }
 
 .case-copy p:last-child {
@@ -541,18 +541,13 @@ a {
   width: auto;
   max-width: 100%;
   height: clamp(260px, 40vw, 640px);
+  margin: 0 auto;
   object-fit: contain;
 }
 
 .case-figure.is-logo img {
   width: min(100%, 420px);
   height: auto;
-}
-
-@media (max-width: 760px) {
-  .case-copy {
-    padding-left: 0;
-  }
 }
 
 /* ---------- Older pages (not linked from the nav) ---------- */
