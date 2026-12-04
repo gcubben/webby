@@ -247,7 +247,7 @@ a {
 .contact-reach {
   grid-column: 2;
   grid-row: 1;
-  padding-top: 2.7em;
+  padding-top: 4.05em; /* starts on the Strategist line, below the name */
   overflow-wrap: anywhere;
 }
 
@@ -320,10 +320,11 @@ a {
   scroll-margin-top: 16px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
   grid-template-areas:
-    "head  media"
-    "body  media";
+    "meta      ."
+    "headline  media"
+    "body      media";
   column-gap: var(--gap);
   padding: clamp(20px, 2.4vw, 32px) 0 clamp(64px, 8vw, 128px);
   border-top: var(--rule);
@@ -331,19 +332,24 @@ a {
 
 .entry.is-flip {
   grid-template-areas:
-    "media head"
-    "media body";
+    ".      meta"
+    "media  headline"
+    "media  body";
 }
 
+/* The meta, headline and body sit straight on the entry's grid */
 .entry-head {
-  grid-area: head;
+  display: contents;
 }
 
 .entry-meta {
+  grid-area: meta;
   margin: 0 0 clamp(28px, 3.5vw, 56px);
 }
 
 .entry-headline {
+  grid-area: headline;
+  align-self: start;
   margin: 0;
   max-width: 15em;
   font-family: var(--sans);
@@ -361,13 +367,14 @@ a {
   white-space: nowrap;
 }
 
-/* Every entry uses the same headline-to-body gap: the one "Why People Buy"
-   had (360px at a 1280px-wide window) */
+/* The headline and body stay inside the image's top and bottom edges: the
+   headline sits level with the image's top, the body ends level with its
+   bottom, and the image grows taller (cropping more) when the text needs it */
 .entry-body {
   grid-area: body;
-  align-self: start;
+  align-self: end;
   max-width: 32em;
-  padding-top: clamp(96px, 28.1vw, 420px);
+  padding-top: clamp(28px, 3vw, 48px);
 }
 
 .entry-body p {
@@ -376,15 +383,19 @@ a {
 
 .entry-media {
   grid-area: media;
-  align-self: start;
+  align-self: stretch;
+  position: relative;
   display: block;
-  margin-top: clamp(56px, 9vw, 160px);
+  width: 100%; /* keep the column width; only the height may grow */
+  aspect-ratio: var(--ratio, 3 / 2);
 }
 
 .entry-media img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  aspect-ratio: var(--ratio, 3 / 2);
+  height: 100%;
   object-fit: cover;
   object-position: var(--pos, center);
 }
@@ -426,14 +437,19 @@ a {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
     grid-template-areas:
-      "head"
+      "meta"
+      "headline"
       "media"
       "body";
     row-gap: 28px;
   }
 
+  .entry-meta {
+    margin: 0;
+  }
+
   .entry-media {
-    margin-top: 0;
+    align-self: start;
   }
 
   .entry-body {
