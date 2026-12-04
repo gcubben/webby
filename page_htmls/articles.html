@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,800&family=EB+Garamond:wght@400&display=swap" rel="stylesheet" />
-  <link href="theme.css?v=17" rel="stylesheet" />
+  <link href="theme.css?v=18" rel="stylesheet" />
 </head>
 <body class="page-musings">
   <header class="site-header">
@@ -15,17 +15,21 @@
     <nav class="site-nav" aria-label="Main">
       <a href="articles.html" class="nav-link is-active" aria-current="page">Musings</a>, <a href="../index.html#about" class="nav-link">About</a>
     </nav>
-    <p class="site-place">Strategist</p>
+    <p class="site-place"><a href="../index.html#about">Strategist</a></p>
     <button class="menu-toggle" aria-label="Open menu"><span></span></button>
   </header>
   <nav class="mobile-nav" aria-label="Main">
     <a href="articles.html" class="nav-link is-active" aria-current="page">Musings</a>
     <a href="../index.html#about" class="nav-link">About</a>
-    <p class="site-place">Strategist</p>
+    <p class="site-place"><a href="../index.html#about">Strategist</a></p>
   </nav>
 
   <main class="musings">
-    <h1 class="musings-title">Musings</h1>
+    <!-- Intro set like the home page's Belief paragraph; each kind of writing jumps to its section -->
+    <section class="mantra" aria-label="Musings">
+      <h1 class="visually-hidden">Musings</h1>
+      <p><span class="small mantra-label" aria-hidden="true">Musings</span> Here lives <a class="belief-link" href="#m-articles">articles</a>, <a class="belief-link" href="#m-newsletters">newsletters</a>, <a class="belief-link" href="#m-press">press releases</a>, and <a class="belief-link" href="#m-reviews">music reviews</a> I’ve written. Feel free to look around.</p>
+    </section>
 
     <!-- Same two columns as the home page: text and image trade sides on every entry -->
     <section class="m-section" aria-labelledby="m-articles">
